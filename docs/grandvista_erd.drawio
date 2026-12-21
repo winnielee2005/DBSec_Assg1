@@ -1,0 +1,78 @@
+﻿<mxfile host="app.diagrams.net" modified="2026-12-21T08:40:00.000Z" agent="Gemini" version="24.0.0">
+  <diagram id="GrandVistaERD" name="GrandVista ERD">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t_roles" value="Roles&#xa;──────────&#xa;PK RoleID (INT)&#xa;RoleName (VARCHAR)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="190" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_users" value="Users&#xa;──────────&#xa;PK UserID (INT)&#xa;FK RoleID (INT)&#xa;Username (VARCHAR)&#xa;PasswordHash (VARCHAR)&#xa;IsActive (BIT)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="330" y="60" width="210" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_cust" value="Customer_Profile&#xa;──────────&#xa;PK CustomerID (INT)&#xa;FK UserID (INT, UQ)&#xa;FullName (VARCHAR)&#xa;Email (VARCHAR)&#xa;Phone (VARCHAR)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="50" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_staff" value="Staff_Profile&#xa;──────────&#xa;PK StaffID (INT)&#xa;FK UserID (INT, UQ)&#xa;FullName (VARCHAR)&#xa;Department (VARCHAR)&#xa;Shift (VARCHAR)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="230" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_audit" value="Audit_Log&#xa;──────────&#xa;PK AuditID (INT)&#xa;FK UserID (INT, NULL)&#xa;Action (VARCHAR)&#xa;EntityName (VARCHAR)&#xa;CreatedAt (DATETIME2)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="330" y="310" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_roomtype" value="Room_Type&#xa;──────────&#xa;PK RoomTypeID (INT)&#xa;TypeName (VARCHAR)&#xa;NightlyRate (DECIMAL)&#xa;MaxGuests (INT)&#xa;BedType (VARCHAR)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_room" value="Room&#xa;──────────&#xa;PK RoomID (INT)&#xa;FK RoomTypeID (INT)&#xa;RoomNumber (VARCHAR, UQ)&#xa;FloorNo (INT)&#xa;Status (VARCHAR)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="520" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_res" value="Reservation&#xa;──────────&#xa;PK ReservationID (INT)&#xa;BookingRef (VARCHAR, UQ)&#xa;FK CustomerID (INT)&#xa;FK RoomID (INT)&#xa;CheckInDate (DATE)&#xa;CheckOutDate (DATE)&#xa;Status (VARCHAR)&#xa;TotalAmount (DECIMAL)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="485" width="225" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_pay" value="Payment&#xa;──────────&#xa;PK PaymentID (INT)&#xa;FK ReservationID (INT)&#xa;Amount (DECIMAL)&#xa;Method (VARCHAR)&#xa;Status (VARCHAR)&#xa;PaidAt (DATETIME2)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="510" width="215" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_roles" target="t_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e2" value="1 : 0..1" style="endArrow=ERzeroOrOne;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_users" target="t_cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e3" value="1 : 0..1" style="endArrow=ERzeroOrOne;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_users" target="t_staff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e4" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_users" target="t_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_roomtype" target="t_room">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e6" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_cust" target="t_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e7" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_room" target="t_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e8" value="1 : N" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=0;" edge="1" parent="1" source="t_res" target="t_pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
