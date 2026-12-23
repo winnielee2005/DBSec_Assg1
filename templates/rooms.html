@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Browse Rooms</h2>
+<div class="card-grid">
+    {% for r in rooms %}
+    <div class="card">
+        <img src="{{ r.ImageURL }}" alt="{{ r.TypeName }}">
+        <h4>Room {{ r.RoomNumber }} — {{ r.TypeName }}</h4>
+        <p>{{ r.Description }}</p>
+        <p><strong>RM {{ "%.2f"|format(r.PricePerNight) }}</strong> / night</p>
+        <p><small>Capacity: {{ r.MaxGuests }} guests | {{ r.Facilities }}</small></p>
+        <a href="{{ url_for('room_details', room_id=r.RoomID) }}" class="btn">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

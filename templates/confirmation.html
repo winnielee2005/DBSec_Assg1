@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Booking Confirmation (Invoice)</h2>
+<p><strong>Booking Reference:</strong> {{ booking.BookingRef }}</p>
+<p><strong>Status:</strong> {{ booking.Status }} (awaiting staff confirmation)</p>
+<hr>
+<p><strong>Customer:</strong> {{ booking.FullName }} ({{ booking.Email }} | {{ booking.Phone }})</p>
+<p><strong>Room:</strong> Room {{ booking.RoomNumber }} — {{ booking.TypeName }}</p>
+<p><strong>Dates:</strong> {{ booking.CheckInDate }} to {{ booking.CheckOutDate }} ({{ booking.NumNights }} nights)</p>
+<p><strong>Total Price:</strong> RM {{ "%.2f"|format(booking.TotalPrice) }}</p>
+<a href="{{ url_for('my_reservations') }}" class="btn">View My Reservations</a>
+{% endblock %}

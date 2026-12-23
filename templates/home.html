@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome to GrandVista Hotel, {{ session['customer_name'] }}!</h2>
+<a href="{{ url_for('rooms') }}" class="btn">Browse & Book a Room</a>
+
+<h3>Available Room Types</h3>
+<div class="card-grid">
+    {% for rt in room_types %}
+    <div class="card">
+        <img src="{{ rt.ImageURL }}" alt="{{ rt.TypeName }}">
+        <h4>{{ rt.TypeName }} — RM {{ "%.2f"|format(rt.PricePerNight) }}/night</h4>
+        <p>{{ rt.Description }}</p>
+        <p><small>Max Guests: {{ rt.MaxGuests }} | Bed: {{ rt.BedType }}</small></p>
+    </div>
+    {% endfor %}
+</div>
+
+<h3>Your Upcoming Reservations</h3>
+{% if upcoming %}
+<table>
+    <tr><th>Ref</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th></tr>
+    {% for u in upcoming %}
+    <tr>
+        <td>{{ u.BookingRef }}</td>
+        <td>{{ u.RoomNumber }} ({{ u.TypeName }})</td>
+        <td>{{ u.CheckInDate }}</td>
+        <td>{{ u.CheckOutDate }}</td>
+        <td>{{ u.Status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No upcoming reservations yet.</p>
+{% endif %}
+{% endblock %}

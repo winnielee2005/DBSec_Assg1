@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book Room {{ room.RoomNumber }} ({{ room.TypeName }})</h2>
+<p>Rate: <strong>RM {{ "%.2f"|format(room.PricePerNight) }}/night</strong> | Max Guests: {{ room.MaxGuests }}</p>
+<form method="POST">
+    <label>Check-In Date</label>
+    <input type="date" name="check_in" required>
+    <label>Check-Out Date</label>
+    <input type="date" name="check_out" required>
+    <label>Number of Guests</label>
+    <input type="number" name="num_guests" min="1" max="{{ room.MaxGuests }}" value="1" required>
+    <button type="submit" class="btn">Confirm Reservation</button>
+</form>
+{% endblock %}

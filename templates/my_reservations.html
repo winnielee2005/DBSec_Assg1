@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Reservations</h2>
+<table>
+    <tr><th>Ref</th><th>Room</th><th>Dates</th><th>Total (RM)</th><th>Status</th><th>Action</th></tr>
+    {% for r in reservations %}
+    <tr>
+        <td><a href="{{ url_for('confirmation', booking_ref=r.BookingRef) }}">{{ r.BookingRef }}</a></td>
+        <td>{{ r.RoomNumber }} ({{ r.TypeName }})</td>
+        <td>{{ r.CheckInDate }} → {{ r.CheckOutDate }}</td>
+        <td>{{ "%.2f"|format(r.TotalPrice) }}</td>
+        <td>{{ r.Status }}</td>
+        <td>
+            {% if r.Status == 'Pending' %}
+            <form method="POST" action="{{ url_for('cancel_reservation', res_id=r.ReservationID) }}" style="margin:0;">
+                <button type="submit" class="btn btn-danger">Cancel</button>
+            </form>
+            {% else %}—{% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

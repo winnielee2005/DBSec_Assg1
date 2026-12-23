@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Room {{ room.RoomNumber }} — {{ room.TypeName }}</h2>
+<img src="{{ room.ImageURL }}" style="width:100%; max-height:320px; object-fit:cover; border-radius:6px;">
+<p>{{ room.Description }}</p>
+<ul>
+    <li><strong>Floor:</strong> {{ room.Floor }}</li>
+    <li><strong>Bed Type:</strong> {{ room.BedType }}</li>
+    <li><strong>Max Guests:</strong> {{ room.MaxGuests }}</li>
+    <li><strong>Facilities:</strong> {{ room.Facilities }}</li>
+    <li><strong>Price per Night:</strong> RM {{ "%.2f"|format(room.PricePerNight) }}</li>
+</ul>
+<a href="{{ url_for('book', room_id=room.RoomID) }}" class="btn">Book This Room</a>
+{% endblock %}

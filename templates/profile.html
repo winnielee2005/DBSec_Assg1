@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Profile</h2>
+<form method="POST">
+    <input type="hidden" name="action" value="update_info">
+    <label>Full Name</label>
+    <input type="text" name="full_name" value="{{ customer.FullName }}" required>
+    <label>Email (read-only)</label>
+    <input type="email" value="{{ customer.Email }}" disabled>
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ customer.Phone }}" required>
+    <button type="submit" class="btn">Update Details</button>
+</form>
+
+<hr>
+<h3>Change Password</h3>
+<form method="POST">
+    <input type="hidden" name="action" value="change_password">
+    <label>Current Password</label>
+    <input type="password" name="current_password" required>
+    <label>New Password (min 6 chars)</label>
+    <input type="password" name="new_password" required>
+    <button type="submit" class="btn">Change Password</button>
+</form>
+{% endblock %}
