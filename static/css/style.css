@@ -31,58 +31,59 @@ body {
 .top-navigation {
   display: flex;
   align-items: center;
-  gap: 28px;
+  width: 100%;
   min-height: 72px;
-  padding: 14px 38px;
+  gap: 20px;
+  padding: 14px 28px;
+  overflow: hidden;
   color: white;
   background: var(--dark);
 }
-
 .brand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 8px;
-  min-width: 215px;
   color: white;
   font-size: 20px;
   font-weight: bold;
   white-space: nowrap;
 }
-
 .nav-links {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
 }
-
-.nav-links a,
-.user-section a {
-  padding: 10px 12px;
+.nav-links a {
+  flex: 0 0 auto;
+  padding: 10px 11px;
   border-radius: 6px;
   color: #cbd5e1;
   text-decoration: none;
   font-size: 14px;
   white-space: nowrap;
 }
-
-.nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.nav-links a:hover {
   color: white;
   background: var(--primary);
 }
-
 .user-section {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   white-space: nowrap;
 }
-
-.user-section > span:first-child {
-  font-size: 18px;
+.user-section a {
+  padding: 9px 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
 }
-
 .user-icon {
   display: inline-flex;
   align-items: center;
@@ -93,11 +94,6 @@ body {
   color: white;
   background: var(--primary);
   font-weight: bold;
-}
-
-.user-section a:hover {
-  color: white;
-  background: #263653;
 }
 
 /* Page heading */
