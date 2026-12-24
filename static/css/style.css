@@ -465,3 +465,31 @@ tbody tr:hover {
     padding: 30px 24px;
   }
 }
+
+/* Register page */
+
+.register-card {
+  max-width: 480px;
+}
+
+.register-card input[type="text"],
+.register-card input[type="tel"] {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.terms {
+  display: flex !important;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 22px !important;
+  font-weight: normal !important;
+}
+
+.terms input {
+  accent-color: #2563eb;
+}
