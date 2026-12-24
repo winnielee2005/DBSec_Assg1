@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged Out | GrandVista Hotel</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <main class="login-page">
+
+    <section class="login-card logout-card">
+
+      <div class="success-icon">✓</div>
+
+      <div class="brand">
+        <span class="brand-icon">◆</span>
+        <span>GrandVista Hotel</span>
+      </div>
+
+      <h1>You have successfully logged out</h1>
+
+      <p class="subtitle">
+        Thank you for using GrandVista Hotel.
+      </p>
+
+      <a href="/login" class="logout-login-button">
+        Login Again
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
