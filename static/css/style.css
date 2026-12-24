@@ -335,3 +335,133 @@ tbody tr:hover {
     padding: 15px;
   }
 }
+
+/* Login page */
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #172033, #2563eb);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.login-card .brand {
+  display: block;
+  min-width: auto;
+  margin-bottom: 32px;
+  color: #172033;
+  font-size: 21px;
+  text-align: center;
+}
+
+.login-card .brand-icon {
+  margin-right: 8px;
+  color: #2563eb;
+}
+
+.login-card h1 {
+  color: #172033;
+  font-size: 28px;
+  text-align: center;
+}
+
+.login-card .subtitle {
+  margin: 9px 0 28px;
+  color: #667085;
+  text-align: center;
+}
+
+.login-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.login-card input[type="email"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.password-heading {
+  display: flex;
+  justify-content: space-between;
+}
+
+.password-heading a,
+.register-text a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.remember {
+  display: flex !important;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 22px !important;
+  font-weight: normal !important;
+}
+
+.remember input {
+  accent-color: #2563eb;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  background: #2563eb;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.login-card button:hover {
+  background: #1d4ed8;
+}
+
+.register-text {
+  margin-top: 24px;
+  color: #667085;
+  font-size: 14px;
+  text-align: center;
+}
+
+.alert {
+  padding: 11px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  color: #b42318;
+  background: #fee4e2;
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+  .login-card {
+    padding: 30px 24px;
+  }
+}
