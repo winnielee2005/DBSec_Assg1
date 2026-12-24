@@ -82,19 +82,26 @@ body {
 .main-content {
   width: 100%;
 }
-.page-header {
-  padding: 25px 38px;
-  background: white;
-  border-bottom: 1px solid var(--border);
+.page-header,
+.main-content {
+  display: block;
+  color: var(--text);
+  background: var(--bg);
 }
-.page-header h1 {
+
+.page-header h1,
+.page-heading h2,
+.panel h2,
+.stat-card h3 {
   color: var(--dark);
 }
+
 .page-header p,
-.page-heading p {
-  margin-top: 5px;
+.page-heading p,
+.stat-card p {
   color: var(--muted);
 }
+
 .page-content {
   padding: 32px 38px;
 }
