@@ -9,6 +9,7 @@
 <body>
 
   <header class="top-navigation">
+
     <div class="brand">
        <span class="brand-icon">◆</span>
       <span>GrandVista Hotel</span>
@@ -32,17 +33,16 @@
       <a href="/profile">Profile</a>
       <a href="#" class="logout">Logout</a>
     </div>
-  </header>
-
-    <header class="page-header">
-      <div>
-        <h1>Dashboard</h1>
-        <p>Welcome back, User.</p>
-      </div>
     </header>
 
-    <main class ="main-content">
+  <header class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back, User.</p>
+  </header>
+
+    <main class = "main-content">
     <section class="page-content">
+
       <div class="page-heading">
         <div>
           <h2>Overview</h2>
@@ -58,8 +58,9 @@
             <p>Total Reservations</p>
             <h3>128</h3>
           </div>
-        </div>
+       
 
+        
         <div class="stat-card">
           <span class="stat-icon green">✓</span>
           <div>
@@ -67,7 +68,6 @@
             <h3>86</h3>
           </div>
         </div>
-
         <div class="stat-card">
           <span class="stat-icon orange">◷</span>
           <div>
@@ -75,7 +75,6 @@
             <h3>24</h3>
           </div>
         </div>
-
         <div class="stat-card">
           <span class="stat-icon red">!</span>
           <div>
@@ -88,7 +87,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2>Recent Reservations</h2>
-          <a href="#">View All</a>
+          <a href="/reservations">View All</a>
         </div>
 
         <div class="table-container">
@@ -103,6 +102,7 @@
                 <th>Status</th>
               </tr>
             </thead>
+
             <tbody>
               <tr>
                 <td>#BK1001</td>
@@ -110,20 +110,26 @@
                 <td>Deluxe Room</td>
                 <td>24 Dec 2026</td>
                 <td>27 Dec 2026</td>
-                <td><span class="badge confirmed">Confirmed</span></td>
+                <td>
+                  <span class="badge confirmed">Confirmed</span>
+                </td>
               </tr>
+              
               <tr>
                 <td>#BK1002</td>
                 <td>Siti Aminah</td>
                 <td>Suite Room</td>
                 <td>25 Dec 2026</td>
                 <td>29 Dec 2026</td>
-                <td><span class="badge pending">Pending</span></td>
+                <td>
+                  <span class="badge pending">Pending</span>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
+
     </section>
   </main>
 
