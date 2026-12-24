@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="top-navigation">
+  <div class="brand">
+    <span class="brand-icon">◆</span>
+    <span>GrandVista Hotel</span>
+  </div>
+  <nav class="nav-links">
+    <a href="/" class="active">Dashboard</a>
+    <a href="/reservations">Reservations</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/customers">Customers</a>
+    <a href="/payments">Payments</a>
+    <a href="/reports">Reports</a>
+    <a href="/audit-logs">Audit Logs</a>
+  </nav>
+  <div class="user-section">
+    <span class="notification">🔔</span>
+    <span class="user-icon">U</span>
+    <a href="/profile">Profile</a>
+    <a href="/logout" class="logout">Logout</a>
+  </div>
+</header>
+
+
+  <header class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back, User.</p>
+  </header>
+
+    <main class = "main-content">
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <h2>Overview</h2>
+          <p>View important information at a glance.</p>
+        </div>
+        <button class="btn primary">+ Add New</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="stat-card">
+          <span class="stat-icon blue">▣</span>
+          <div>
+            <p>Total Reservations</p>
+            <h3>128</h3>
+          </div>
+       
+
+        
+        <div class="stat-card">
+          <span class="stat-icon green">✓</span>
+          <div>
+            <p>Confirmed Bookings</p>
+            <h3>86</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon orange">◷</span>
+          <div>
+            <p>Pending Bookings</p>
+            <h3>24</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon red">!</span>
+          <div>
+            <p>Available Rooms</p>
+            <h3>18</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Recent Reservations</h2>
+          <a href="/reservations">View All</a>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking Reference</th>
+                <th>Customer</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>#BK1001</td>
+                <td>Ali Ahmad</td>
+                <td>Deluxe Room</td>
+                <td>24 Dec 2026</td>
+                <td>27 Dec 2026</td>
+                <td>
+                  <span class="badge confirmed">Confirmed</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#BK1002</td>
+                <td>Siti Aminah</td>
+                <td>Suite Room</td>
+                <td>25 Dec 2026</td>
+                <td>29 Dec 2026</td>
+                <td>
+                  <span class="badge pending">Pending</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+</body>
+</html>
