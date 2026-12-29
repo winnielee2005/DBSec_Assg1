@@ -1,0 +1,64 @@
+﻿{% extends "staff/base_staff.html" %}
+{% block title %}Staff Dashboard — GrandVista{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Welcome back, Staff.{% endblock %}
+{% block content %}
+<div class="card-grid">
+  <div class="stat-card">
+    <span class="stat-icon blue">▣</span>
+    <div>
+      <p>Pending Check-Ins</p>
+      <h3>{{ pending_checkins }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon green">✓</span>
+    <div>
+      <p>Active Stays</p>
+      <h3>{{ active_stays }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon orange">◷</span>
+    <div>
+      <p>Pending Payments</p>
+      <h3>{{ pending_payments }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Recent Reservations</h2>
+    <a href="{{ url_for('staff.reservations') }}">View All</a>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Booking Ref</th>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td>{{ r.BookingRef }}</td>
+          <td>{{ r.GuestName }}</td>
+          <td>{{ r.RoomNumber }} ({{ r.TypeName }})</td>
+          <td>{{ r.CheckInDate }}</td>
+          <td>{{ r.CheckOutDate }}</td>
+          <td><span class="badge">{{ r.Status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No reservations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

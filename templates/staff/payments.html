@@ -1,0 +1,47 @@
+﻿{% extends "staff/base_staff.html" %}
+{% block title %}Payments — GrandVista{% endblock %}
+{% block page_title %}Payments{% endblock %}
+{% block page_subtitle %}Track and settle guest payments.{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="panel-header"><h2>Payment Ledger</h2></div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Booking Ref</th>
+          <th>Guest</th>
+          <th>Amount (RM)</th>
+          <th>Method</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in payments %}
+        <tr>
+          <td>#{{ p.PaymentID }}</td>
+          <td>{{ p.BookingRef }}</td>
+          <td>{{ p.GuestName }}</td>
+          <td>{{ "%.2f"|format(p.Amount) }}</td>
+          <td>{{ p.Method }}</td>
+          <td><span class="badge">{{ p.Status }}</span></td>
+          <td>
+            {% if p.Status == 'Pending' %}
+            <form method="post" action="{{ url_for('staff.mark_payment_paid', payment_id=p.PaymentID) }}">
+              <button type="submit" class="btn primary">Mark Paid</button>
+            </form>
+            {% else %}
+            {{ p.PaidAt or "Paid" }}
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No payment records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

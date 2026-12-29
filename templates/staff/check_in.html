@@ -1,0 +1,39 @@
+﻿{% extends "staff/base_staff.html" %}
+{% block title %}Check-In — GrandVista{% endblock %}
+{% block page_title %}Check-In Queue{% endblock %}
+{% block page_subtitle %}Confirmed reservations awaiting arrival.{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="panel-header"><h2>Ready for Check-In</h2></div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Booking Ref</th>
+          <th>Guest</th>
+          <th>Room</th>
+          <th>Check-In Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td>{{ r.BookingRef }}</td>
+          <td>{{ r.GuestName }}</td>
+          <td>{{ r.RoomNumber }} ({{ r.TypeName }})</td>
+          <td>{{ r.CheckInDate }}</td>
+          <td>
+            <form method="post" action="{{ url_for('staff.check_in', reservation_id=r.ReservationID) }}">
+              <button type="submit" class="btn primary">Check In</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No pending check-ins.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

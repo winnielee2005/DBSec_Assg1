@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GrandVista Hotel Staff Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="top-navigation">
+    <div class="brand">
+      <span class="brand-icon">◆</span>
+      <span>GrandVista Hotel</span>
+    </div>
+    <nav class="nav-links">
+      <a href="{{ url_for('staff.dashboard') }}" class="{% if active_nav == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('staff.reservations') }}" class="{% if active_nav == 'reservations' %}active{% endif %}">Reservations</a>
+      <a href="{{ url_for('staff.check_in_queue') }}" class="{% if active_nav == 'check_in' %}active{% endif %}">Check-In</a>
+      <a href="{{ url_for('staff.check_out_queue') }}" class="{% if active_nav == 'check_out' %}active{% endif %}">Check-Out</a>
+      <a href="{{ url_for('staff.payments') }}" class="{% if active_nav == 'payments' %}active{% endif %}">Payments</a>
+      <a href="{{ url_for('staff.guests') }}" class="{% if active_nav == 'guests' %}active{% endif %}">Guests</a>
+    </nav>
+    <div class="user-section">
+      <span class="notification" title="Pending check-ins &amp; payments">🔔 {{ notif_count or 0 }}</span>
+      <span class="user-icon">S</span>
+      <span>Staff</span>
+      <a href="{{ url_for('logout') }}" class="logout">Sign Out</a>
+    </div>
+  </header>
+
+  <header class="page-header">
+    <h1>{% block page_title %}Staff Portal{% endblock %}</h1>
+    <p>{% block page_subtitle %}GrandVista Hotel operations overview.{% endblock %}</p>
+  </header>
+
+  <main class="main-content">
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="panel" style="padding: 12px 16px; margin-bottom: 16px;">
+              <strong>{{ category|upper }}:</strong> {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+</body>
+</html>

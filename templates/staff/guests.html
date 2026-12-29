@@ -1,0 +1,35 @@
+﻿{% extends "staff/base_staff.html" %}
+{% block title %}Guests — GrandVista{% endblock %}
+{% block page_title %}Guests{% endblock %}
+{% block page_subtitle %}Registered customer profiles and booking counts.{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="panel-header"><h2>Customer Directory</h2></div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Full Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Total Bookings</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for g in guests %}
+        <tr>
+          <td>{{ g.FullName }}</td>
+          <td>{{ g.Username }}</td>
+          <td>{{ g.Email }}</td>
+          <td>{{ g.Phone }}</td>
+          <td>{{ g.TotalBookings }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No guests found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
