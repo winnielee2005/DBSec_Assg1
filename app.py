@@ -3,6 +3,12 @@ from routes.staff import staff_bp
 
 app = Flask(__name__)
 app.secret_key = "dev-secret-change-in-prod"
+app.config["SQL_SERVER_CONN_STR"] = (
+    "DRIVER={ODBC Driver 17 for SQL Server};"
+    "SERVER=.\\SQLEXPRESS;"
+    "DATABASE=GrandVistaDB;"
+    "Trusted_Connection=yes;"
+)
 app.register_blueprint(staff_bp)
 
 
