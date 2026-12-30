@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | GrandVista Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .notification-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .notification-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+        .notification-filters select,
+        .notification-filters input {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
+            background: white;
+        }
+        .notification-list { display: flex; flex-direction: column; gap: 12px; }
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            transition: background .15s ease;
+        }
+        .notification-item.unread { background: #f5f8ff; border-left: 4px solid #2563eb; }
+        .notification-icon {
+            flex: 0 0 42px;
+            width: 42px; height: 42px;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            font-size: 18px;
+            background: #dbeafe;
+        }
+        .notification-icon.booking { color: #1d4ed8; background: #dbeafe; }
+        .notification-icon.user { color: #7c3aed; background: #ede9fe; }
+        .notification-icon.room { color: #b45309; background: #fef3c7; }
+        .notification-icon.payment { color: #15803d; background: #dcfce7; }
+        .notification-body { flex: 1; min-width: 0; }
+        .notification-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .notification-title { color: var(--dark); font-size: 15px; font-weight: bold; }
+        .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: #2563eb; display: inline-block; }
+        .notification-message { margin-top: 5px; color: var(--text); font-size: 14px; line-height: 1.5; }
+        .notification-time { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+        .notification-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+        .notification-actions button, .notification-actions a {
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 5px;
+            color: #2563eb;
+            background: #dbeafe;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .notification-actions .dismiss-button { color: #667085; background: #eef2f6; }
+        .notification-empty { display: none; padding: 35px 15px; text-align: center; color: var(--muted); }
+        .notification-empty strong { display: block; margin-bottom: 6px; color: var(--dark); }
+        .notification-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+        .notification-summary .stat-card { min-height: 105px; }
+        .notification-summary .stat-card h3 { font-size: 25px; }
+        @media (max-width: 700px) {
+            .notification-summary { grid-template-columns: 1fr; gap: 10px; }
+            .notification-toolbar { align-items: stretch; flex-direction: column; }
+            .notification-filters { flex-direction: column; }
+            .notification-filters select, .notification-filters input { width: 100%; }
+            .notification-item { flex-wrap: wrap; }
+            .notification-actions { width: 100%; padding-left: 57px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-navbar">
+        <div class="admin-brand">
+            <span class="brand-mark">◆</span>
+            <div><strong>GrandVista Hotel</strong><small>Admin Portal</small></div>
+        </div>
+        <nav class="admin-nav-links">
+            <a href="/admin/dashboard">▦ Dashboard</a>
+            <a href="/admin/rooms">▣ Room &amp; Rates</a>
+            <a href="/admin/reservations">▤ Reservations</a>
+            <a href="/admin/users">♙ Users</a>
+            <a href="/admin/reports">▥ Reports</a>
+            <a href="/admin/audit-logs">☷ Audit Log</a>
+        </nav>
+        <div class="admin-actions">
+            <a href="/admin/notifications" class="notification" aria-label="Notifications">
+                🔔 <span class="notification-badge" id="navUnreadBadge">4</span>
+            </a>
+            <div class="admin-dropdown">
+                <button class="admin-profile-button"><span class="user-icon">A</span> Admin <span class="arrow">⌄</span></button>
+                <div class="dropdown-menu account-menu">
+                    <a href="/admin/staff">Manage Staff</a>
+                    <a href="/admin/security-settings">Security Settings</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="page-header">
+        <h1>Notifications</h1>
+        <p>Stay updated on reservations, customer accounts, payments and room operations.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h2>Notification Centre</h2>
+                    <p>Review important updates and take action when needed.</p>
+                </div>
+                <button class="btn primary" type="button" onclick="markAllAsRead()">Mark All as Read</button>
+            </div>
+
+            <div class="notification-summary">
+                <div class="stat-card"><p>Total Notifications</p><h3 id="totalCount">6</h3></div>
+                <div class="stat-card"><p>Unread</p><h3 id="unreadCount">4</h3></div>
+                <div class="stat-card"><p>Read</p><h3 id="readCount">2</h3></div>
+            </div>
+
+            <section class="panel">
+                <div class="notification-toolbar">
+                    <div class="notification-filters">
+                        <input type="search" id="notificationSearch" placeholder="Search notifications..." oninput="filterNotifications()">
+                        <select id="typeFilter" onchange="filterNotifications()">
+                            <option value="all">All Categories</option>
+                            <option value="booking">Reservations</option>
+                            <option value="user">User Accounts</option>
+                            <option value="room">Room Management</option>
+                            <option value="payment">Payments</option>
+                        </select>
+                        <select id="readFilter" onchange="filterNotifications()">
+                            <option value="all">All Notifications</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                        </select>
+                    </div>
+                    <button class="btn" type="button" style="background:#eef2f6;color:#344054" onclick="clearReadNotifications()">Clear Read</button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+                    <article class="notification-item unread" data-type="booking" data-read="unread">
+                        <div class="notification-icon booking">▤</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">New Reservation Received</span><span class="unread-dot"></span></div>
+                            <p class="notification-message">A new reservation <strong>#BK1004</strong> has been submitted and is awaiting confirmation.</p>
+                            <span class="notification-time">Today, 10:45 AM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/reservations">View Reservation</a>
+                            <button class="dismiss-button" onclick="markAsRead(this)">Mark Read</button>
+                        </div>
+                    </article>
+
+                    <article class="notification-item unread" data-type="user" data-read="unread">
+                        <div class="notification-icon user">♙</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">New Customer Registered</span><span class="unread-dot"></span></div>
+                            <p class="notification-message"><strong>Nur Aisyah</strong> has successfully created a customer account.</p>
+                            <span class="notification-time">Today, 9:30 AM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/users">View Users</a>
+                            <button class="dismiss-button" onclick="markAsRead(this)">Mark Read</button>
+                        </div>
+                    </article>
+
+                    <article class="notification-item unread" data-type="room" data-read="unread">
+                        <div class="notification-icon room">▣</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">Room Under Maintenance</span><span class="unread-dot"></span></div>
+                            <p class="notification-message">Room <strong>301</strong> has been marked as under maintenance and is unavailable for booking.</p>
+                            <span class="notification-time">Today, 8:15 AM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/rooms">View Rooms</a>
+                            <button class="dismiss-button" onclick="markAsRead(this)">Mark Read</button>
+                        </div>
+                    </article>
+
+                    <article class="notification-item unread" data-type="payment" data-read="unread">
+                        <div class="notification-icon payment">RM</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">Payment Pending</span><span class="unread-dot"></span></div>
+                            <p class="notification-message">Payment for reservation <strong>#BK1002</strong> has not yet been completed.</p>
+                            <span class="notification-time">Yesterday, 5:20 PM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/reservations">View Reservation</a>
+                            <button class="dismiss-button" onclick="markAsRead(this)">Mark Read</button>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="booking" data-read="read">
+                        <div class="notification-icon booking">✓</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">Reservation Confirmed</span></div>
+                            <p class="notification-message">Reservation <strong>#BK1001</strong> for Ali Ahmad has been confirmed.</p>
+                            <span class="notification-time">Yesterday, 2:10 PM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/reservations">View Reservation</a>
+                        </div>
+                    </article>
+
+                    <article class="notification-item" data-type="user" data-read="read">
+                        <div class="notification-icon user">♙</div>
+                        <div class="notification-body">
+                            <div class="notification-title-row"><span class="notification-title">Staff Account Created</span></div>
+                            <p class="notification-message">A new staff account was successfully created by the administrator.</p>
+                            <span class="notification-time">27 Dec 2026, 4:45 PM</span>
+                        </div>
+                        <div class="notification-actions">
+                            <a href="/admin/users">View Users</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="notification-empty" id="notificationEmpty">
+                    <strong>No notifications found</strong>
+                    Try changing your search or filter settings.
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        function updateNotificationCounts() {
+            const items = [...document.querySelectorAll(".notification-item")];
+            const unread = items.filter(item => item.dataset.read === "unread").length;
+            document.getElementById("totalCount").innerText = items.length;
+            document.getElementById("unreadCount").innerText = unread;
+            document.getElementById("readCount").innerText = items.length - unread;
+            const badge = document.getElementById("navUnreadBadge");
+            badge.innerText = unread;
+            badge.style.display = unread ? "inline-block" : "none";
+        }
+
+        function markAsRead(button) {
+            const item = button.closest(".notification-item");
+            item.dataset.read = "read";
+            item.classList.remove("unread");
+            const dot = item.querySelector(".unread-dot");
+            if (dot) dot.remove();
+            button.remove();
+            updateNotificationCounts();
+            filterNotifications();
+        }
+
+        function markAllAsRead() {
+            document.querySelectorAll('.notification-item[data-read="unread"]').forEach(item => {
+                item.dataset.read = "read";
+                item.classList.remove("unread");
+                const dot = item.querySelector(".unread-dot");
+                if (dot) dot.remove();
+                const button = item.querySelector(".dismiss-button");
+                if (button) button.remove();
+            });
+            updateNotificationCounts();
+            filterNotifications();
+        }
+
+        function clearReadNotifications() {
+            document.querySelectorAll('.notification-item[data-read="read"]').forEach(item => item.remove());
+            updateNotificationCounts();
+            filterNotifications();
+        }
+
+        function filterNotifications() {
+            const search = document.getElementById("notificationSearch").value.toLowerCase();
+            const type = document.getElementById("typeFilter").value;
+            const read = document.getElementById("readFilter").value;
+            const items = [...document.querySelectorAll(".notification-item")];
+            let visible = 0;
+
+            items.forEach(item => {
+                const matchesSearch = item.innerText.toLowerCase().includes(search);
+                const matchesType = type === "all" || item.dataset.type === type;
+                const matchesRead = read === "all" || item.dataset.read === read;
+                const show = matchesSearch && matchesType && matchesRead;
+                item.style.display = show ? "flex" : "none";
+                if (show) visible++;
+            });
+
+            document.getElementById("notificationEmpty").style.display = visible ? "none" : "block";
+        }
+
+        updateNotificationCounts();
+    </script>
+</body>
+</html>

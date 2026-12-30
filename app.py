@@ -1,3 +1,7 @@
+#temporary testing of login/register with temporary database
+#still need to implement auth.py, __init__.py and models.py 
+
+
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import (
@@ -98,9 +102,36 @@ def logout():
     return render_template("logout.html")
 
 
+@app.route("/admin/dashboard")
+def admin_dashboard():
+    return render_template("admin_dashboard.html")
+
+@app.route("/admin/rooms")
+def admin_rooms():
+    return render_template("admin_rooms.html")
+
+@app.route("/admin/reservations")
+def admin_reservations():
+    return render_template("admin_reservations.html")
+
+@app.route("/admin/users")
+def admin_users():
+    return render_template("admin_users.html")
+
+@app.route("/admin/reports")
+def admin_reports():
+    return render_template("admin_reports.html")
+
+@app.route("/admin/audit-logs")
+def admin_audit_logs():
+    return render_template("admin_audit_logs.html")
+
+@app.route("/admin/notifications")
+def admin_notifications():
+    return render_template("admin_notifications.html")
+
 with app.app_context():
     db.create_all()
-
 
 if __name__ == "__main__":
     app.run(debug=True)

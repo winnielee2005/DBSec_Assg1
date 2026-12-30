@@ -534,3 +534,280 @@ tbody tr:hover {
 .logout-login-button:hover {
   background: #1d4ed8;
 }
+
+/* Admin navigation */
+
+.admin-navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 76px;
+  padding: 12px 32px;
+  color: white;
+  background: #172033;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 205px;
+}
+
+.brand-mark {
+  color: #f5b942;
+  font-size: 22px;
+}
+
+.admin-brand strong,
+.admin-brand small {
+  display: block;
+}
+
+.admin-brand strong {
+  font-size: 17px;
+}
+
+.admin-brand small {
+  margin-top: 3px;
+  color: #aab5c8;
+  font-size: 11px;
+}
+
+.admin-nav-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+}
+
+.admin-nav-links a,
+.dropdown-button,
+.admin-profile-button {
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-nav-links a span,
+.dropdown-button span {
+  margin-right: 5px;
+}
+
+.admin-nav-links a:hover,
+.admin-nav-links a.active,
+.dropdown-button:hover {
+  color: white;
+  border-bottom-color: #f5b942;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.notification {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  color: white;
+  background: #dc2626;
+  font-size: 10px;
+}
+
+.admin-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  display: none;
+  min-width: 180px;
+  padding: 8px 0;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.admin-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 11px 15px;
+  border: 0;
+  color: #344054;
+  background: white;
+  font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+  color: #172033;
+  background: #f1f5f9;
+}
+
+.admin-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  background: #2563eb;
+  font-weight: bold;
+}
+
+.account-menu {
+  right: 0;
+  left: auto;
+}
+
+@media (max-width: 1000px) {
+  .admin-navbar {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+  }
+
+  .admin-nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+.room-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.room-filters input,
+.room-filters select {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.table-button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 5px;
+  color: #2563eb;
+  background: #dbeafe;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.table-button.danger {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.badge.maintenance {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.room-types-panel {
+  margin-top: 25px;
+}
+
+.room-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.room-type-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.room-type-card h3 {
+  color: var(--dark);
+}
+
+.room-type-card p,
+.room-type-card small {
+  color: var(--muted);
+}
+
+.room-type-card strong {
+  color: var(--primary);
+}
+
+@media (max-width: 800px) {
+  .room-filters,
+  .room-type-grid {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .room-type-grid {
+    display: grid;
+  }
+}
+
+.reservation-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reservation-filters input,
+.reservation-filters select {
+  min-width: 170px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  background: white;
+}
+
+.reservation-summary {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .reservation-filters {
+    flex-direction: column;
+  }
+
+  .reservation-filters input,
+  .reservation-filters select {
+    width: 100%;
+  }
+}
+

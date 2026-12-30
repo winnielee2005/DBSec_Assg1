@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | GrandVista Hotel</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <header class="admin-navbar">
+    <div class="admin-brand">
+      <span class="brand-mark">◆</span>
+    <div>
+      <strong>GrandVista Hotel</strong>
+      <small>Admin Portal</small>
+    </div>
+  </div>
+
+    <nav class="admin-nav-links">
+      <a href="/admin/dashboard" class="active">Dashboard</a>
+      <a href="/admin/rooms">Room &amp; Rates</a>
+      <a href="/admin/reservations">Reservations</a>
+
+       <div class="admin-dropdown">
+      <button class="dropdown-button">
+        <span>♙</span> Users <span class="arrow">⌄</span>
+      </button>
+
+     <div class="dropdown-menu">
+        <a href="/admin/customers">Customers</a>
+        <a href="/admin/staff">Manage Staff</a>
+      </div>
+    </div>
+
+    <a href="/admin/reports">
+      <span>▥</span> Reports
+    </a>
+    <a href="/admin/audit-logs">
+      <span>☷</span> Audit Log
+    </a>
+
+    <div class="admin-dropdown">
+      <button class="dropdown-button">
+        <span>⚙</span> System <span class="arrow">⌄</span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="/admin/security-settings">Security Settings</a>
+        <a href="/admin/system-settings">System Settings</a>
+      </div>
+    </div>
+  </nav>
+
+    <div class="admin-actions">
+   <a href="/admin/notifications" class="notification">
+      🔔
+      <span class="notification-badge">3</span>
+    </a>
+
+       <div class="admin-dropdown admin-account">
+
+      <button class="admin-profile-button">
+        <span class="user-icon">A</span>
+        Admin <span class="arrow">⌄</span>
+      </button>
+
+      <div class="dropdown-menu account-menu">
+        <a href="/admin/staff">Manage Staff</a>
+        <a href="/admin/security-settings">Security Settings</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <main class="main-content">
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <h2>System Overview</h2>
+          <p>View the current hotel management statistics.</p>
+        </div>
+
+        <a href="/admin/rooms" class="btn primary">+ Add Room</a>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon blue">▣</span>
+          <div>
+            <p>Total Rooms</p>
+            <h3>60</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon green">✓</span>
+          <div>
+            <p>Available Rooms</p>
+            <h3>35</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon orange">◷</span>
+          <div>
+            <p>Occupied Rooms</p>
+            <h3>25</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon red">!</span>
+          <div>
+            <p>Pending Reservations</p>
+            <h3>12</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon blue">◉</span>
+          <div>
+            <p>Total Customers</p>
+            <h3>245</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon green">♟</span>
+          <div>
+            <p>Total Staff</p>
+            <h3>18</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon orange">▤</span>
+          <div>
+            <p>Total Reservations</p>
+            <h3>428</h3>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon red">×</span>
+          <div>
+            <p>Cancelled Reservations</p>
+            <h3>16</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent Administrative Activities</h2>
+          <a href="/admin/audit-logs">View Audit Logs</a>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Activity</th>
+                <th>Details</th>
+                <th>Date and Time</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Admin User</td>
+                <td>Room Updated</td>
+                <td>Room 205 status changed</td>
+                <td>28 Dec 2026, 10:30 AM</td>
+              </tr>
+
+              <tr>
+                <td>Admin User</td>
+                <td>Staff Account Created</td>
+                <td>New staff account registered</td>
+                <td>28 Dec 2026, 09:15 AM</td>
+              </tr>
+
+              <tr>
+                <td>Admin User</td>
+                <td>Room Type Added</td>
+                <td>Deluxe Suite added</td>
+                <td>27 Dec 2026, 04:45 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | GrandVista Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .user-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .user-toolbar input, .user-toolbar select {
+            min-width: 180px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
+            background: white;
+        }
+        .user-toolbar input { flex: 1; }
+        .user-table-wrap { width: 100%; overflow-x: auto; }
+        .user-table { min-width: 850px; }
+        .role-badge, .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .role-customer { color: #1d4ed8; background: #dbeafe; }
+        .role-staff { color: #7c3aed; background: #ede9fe; }
+        .role-admin { color: #92400e; background: #fef3c7; }
+        .status-active { color: #15803d; background: #dcfce7; }
+        .status-inactive { color: #b42318; background: #fee4e2; }
+        .user-actions { display: flex; gap: 6px; }
+        .user-actions button { white-space: nowrap; }
+        .empty-state { display: none; padding: 25px; text-align: center; color: var(--muted); }
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, .55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .user-modal {
+            width: 100%;
+            max-width: 480px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+        }
+        .user-modal h2 { margin-bottom: 18px; color: var(--dark); }
+        .user-modal label { display: block; margin: 12px 0 6px; font-size: 14px; font-weight: bold; }
+        .user-modal input, .user-modal select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .btn.secondary { color: var(--text); background: #eef2f6; }
+        @media (max-width: 600px) {
+            .user-toolbar { flex-direction: column; align-items: stretch; }
+            .user-toolbar input, .user-toolbar select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-navbar">
+        <div class="admin-brand">
+            <span class="brand-mark">◆</span>
+            <div>
+                <strong>GrandVista Hotel</strong>
+                <small>Admin Portal</small>
+            </div>
+        </div>
+
+        <nav class="admin-nav-links">
+            <a href="/admin/dashboard">▦ Dashboard</a>
+            <a href="/admin/rooms">▣ Room &amp; Rates</a>
+            <a href="/admin/reservations">▤ Reservations</a>
+            <a href="/admin/users" class="active">♙ Users</a>
+            <a href="/admin/reports">▥ Reports</a>
+            <a href="/admin/audit-logs">☷ Audit Log</a>
+        </nav>
+
+        <div class="admin-actions">
+            <a href="#" class="notification">🔔 <span class="notification-badge">3</span></a>
+            <div class="admin-dropdown">
+                <button class="admin-profile-button">
+                    <span class="user-icon">A</span>
+                    Admin <span class="arrow">⌄</span>
+                </button>
+                <div class="dropdown-menu account-menu">
+                    <a href="/admin/staff">Manage Staff</a>
+                    <a href="/admin/security-settings">Security Settings</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="page-header">
+        <h1>User Management</h1>
+        <p>Manage customer accounts, staff members and administrator access.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h2>All Users</h2>
+                    <p>View and manage registered users in the hotel system.</p>
+                </div>
+                <button class="btn primary" type="button" onclick="openAddUserModal()">+ Add New User</button>
+            </div>
+
+            <div class="card-grid">
+                <div class="stat-card">
+                    <p>Total Users</p>
+                    <h3 id="totalUsers">8</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Active Users</p>
+                    <h3 id="activeUsers">7</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Inactive Users</p>
+                    <h3 id="inactiveUsers">1</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Administrators</p>
+                    <h3 id="adminUsers">2</h3>
+                </div>
+            </div>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Registered Accounts</h2>
+                </div>
+
+                <div class="user-toolbar">
+                    <input type="search" id="userSearch" placeholder="Search name, email or phone..." oninput="filterUsers()">
+                    <select id="roleFilter" onchange="filterUsers()">
+                        <option value="all">All Roles</option>
+                        <option value="customer">Customer</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <select id="statusFilter" onchange="filterUsers()">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="user-table-wrap">
+                    <table class="user-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-role="customer" data-status="active">
+                                <td>USR001</td><td>Ali Ahmad</td><td>ali.ahmad@email.com</td><td>012-345 6789</td>
+                                <td><span class="role-badge role-customer">Customer</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="customer" data-status="active">
+                                <td>USR002</td><td>Siti Aminah</td><td>siti.aminah@email.com</td><td>013-456 7890</td>
+                                <td><span class="role-badge role-customer">Customer</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="customer" data-status="inactive">
+                                <td>USR003</td><td>Daniel Tan</td><td>daniel.tan@email.com</td><td>016-789 0123</td>
+                                <td><span class="role-badge role-customer">Customer</span></td>
+                                <td><span class="status-badge status-inactive">Inactive</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="toggleUserStatus(this)">Activate</button></div></td>
+                            </tr>
+                            <tr data-role="customer" data-status="active">
+                                <td>USR004</td><td>Nur Aisyah</td><td>nur.aisyah@email.com</td><td>017-234 5678</td>
+                                <td><span class="role-badge role-customer">Customer</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="staff" data-status="active">
+                                <td>USR005</td><td>Jason Lim</td><td>jason.lim@grandvista.com</td><td>018-345 6789</td>
+                                <td><span class="role-badge role-staff">Staff</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="staff" data-status="active">
+                                <td>USR006</td><td>Mei Ling</td><td>mei.ling@grandvista.com</td><td>019-456 7890</td>
+                                <td><span class="role-badge role-staff">Staff</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="admin" data-status="active">
+                                <td>USR007</td><td>Admin User</td><td>admin@grandvista.com</td><td>03-7654 3210</td>
+                                <td><span class="role-badge role-admin">Admin</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                            <tr data-role="admin" data-status="active">
+                                <td>USR008</td><td>System Administrator</td><td>sysadmin@grandvista.com</td><td>03-7654 3211</td>
+                                <td><span class="role-badge role-admin">Admin</span></td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td><div class="user-actions"><button class="table-button" onclick="viewUser(this)">View</button><button class="table-button" onclick="editUser(this)">Edit</button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" id="emptyState">No users match your search.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="userModal">
+        <div class="user-modal">
+            <h2 id="modalTitle">User Details</h2>
+            <form id="userForm" onsubmit="saveUser(event)">
+                <label for="modalName">Full Name</label>
+                <input id="modalName" type="text" required>
+                <label for="modalEmail">Email Address</label>
+                <input id="modalEmail" type="email" required>
+                <label for="modalPhone">Phone Number</label>
+                <input id="modalPhone" type="text" required>
+                <label for="modalRole">Role</label>
+                <select id="modalRole">
+                    <option value="customer">Customer</option>
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary" onclick="closeUserModal()">Close</button>
+                    <button type="submit" class="btn primary" id="saveUserButton">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let editingRow = null;
+        let nextUserNumber = 9;
+
+        function filterUsers() {
+            const search = document.getElementById("userSearch").value.toLowerCase();
+            const role = document.getElementById("roleFilter").value;
+            const status = document.getElementById("statusFilter").value;
+            const rows = document.querySelectorAll("#usersTable tbody tr");
+            let visible = 0;
+
+            rows.forEach(row => {
+                const matchesText = row.innerText.toLowerCase().includes(search);
+                const matchesRole = role === "all" || row.dataset.role === role;
+                const matchesStatus = status === "all" || row.dataset.status === status;
+                const show = matchesText && matchesRole && matchesStatus;
+                row.style.display = show ? "" : "none";
+                if (show) visible++;
+            });
+
+            document.getElementById("emptyState").style.display = visible ? "none" : "block";
+        }
+
+        function openAddUserModal() {
+            editingRow = null;
+            document.getElementById("userForm").reset();
+            document.getElementById("modalTitle").innerText = "Add New User";
+            document.getElementById("saveUserButton").style.display = "inline-block";
+            document.getElementById("userModal").style.display = "flex";
+        }
+
+        function viewUser(button) {
+            const row = button.closest("tr");
+            const cells = row.cells;
+            alert(
+                "User Details\\n\\n" +
+                "ID: " + cells[0].innerText + "\\n" +
+                "Name: " + cells[1].innerText + "\\n" +
+                "Email: " + cells[2].innerText + "\\n" +
+                "Phone: " + cells[3].innerText + "\\n" +
+                "Role: " + cells[4].innerText + "\\n" +
+                "Status: " + cells[5].innerText
+            );
+        }
+
+        function editUser(button) {
+            editingRow = button.closest("tr");
+            const cells = editingRow.cells;
+            document.getElementById("modalName").value = cells[1].innerText;
+            document.getElementById("modalEmail").value = cells[2].innerText;
+            document.getElementById("modalPhone").value = cells[3].innerText;
+            document.getElementById("modalRole").value = editingRow.dataset.role;
+            document.getElementById("modalTitle").innerText = "Edit User";
+            document.getElementById("saveUserButton").style.display = "inline-block";
+            document.getElementById("userModal").style.display = "flex";
+        }
+
+        function saveUser(event) {
+            event.preventDefault();
+            const name = document.getElementById("modalName").value.trim();
+            const email = document.getElementById("modalEmail").value.trim();
+            const phone = document.getElementById("modalPhone").value.trim();
+            const role = document.getElementById("modalRole").value;
+
+            if (editingRow) {
+                const cells = editingRow.cells;
+                cells[1].innerText = name;
+                cells[2].innerText = email;
+                cells[3].innerText = phone;
+                cells[4].innerHTML = `<span class="role-badge role-${role}">${role.charAt(0).toUpperCase() + role.slice(1)}</span>`;
+                editingRow.dataset.role = role;
+            } else {
+                const tbody = document.querySelector("#usersTable tbody");
+                const row = tbody.insertRow();
+                row.dataset.role = role;
+                row.dataset.status = "active";
+                const id = "USR" + String(nextUserNumber++).padStart(3, "0");
+                row.innerHTML = `
+                    <td>${id}</td>
+                    <td></td><td></td><td></td>
+                    <td><span class="role-badge role-${role}">${role.charAt(0).toUpperCase() + role.slice(1)}</span></td>
+                    <td><span class="status-badge status-active">Active</span></td>
+                    <td><div class="user-actions">
+                        <button class="table-button" onclick="viewUser(this)">View</button>
+                        <button class="table-button" onclick="editUser(this)">Edit</button>
+                    </div></td>`;
+                row.cells[1].innerText = name;
+                row.cells[2].innerText = email;
+                row.cells[3].innerText = phone;
+            }
+
+            closeUserModal();
+            updateSummary();
+            filterUsers();
+        }
+
+        function toggleUserStatus(button) {
+            const row = button.closest("tr");
+            const isActive = row.dataset.status === "active";
+            row.dataset.status = isActive ? "inactive" : "active";
+            row.cells[5].innerHTML = isActive
+                ? '<span class="status-badge status-inactive">Inactive</span>'
+                : '<span class="status-badge status-active">Active</span>';
+            button.innerText = isActive ? "Activate" : "Deactivate";
+            updateSummary();
+            filterUsers();
+        }
+
+        function updateSummary() {
+            const rows = [...document.querySelectorAll("#usersTable tbody tr")];
+            document.getElementById("totalUsers").innerText = rows.length;
+            document.getElementById("activeUsers").innerText = rows.filter(r => r.dataset.status === "active").length;
+            document.getElementById("inactiveUsers").innerText = rows.filter(r => r.dataset.status === "inactive").length;
+            document.getElementById("adminUsers").innerText = rows.filter(r => r.dataset.role === "admin").length;
+        }
+
+        function closeUserModal() {
+            document.getElementById("userModal").style.display = "none";
+            editingRow = null;
+        }
+
+        document.getElementById("userModal").addEventListener("click", function(event) {
+            if (event.target === this) closeUserModal();
+        });
+    </script>
+</body>
+</html>

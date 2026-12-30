@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations | GrandVista Hotel"></title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <!-- Admin navigation -->
+  <header class="admin-navbar">
+    <div class="admin-brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <strong>GrandVista Hotel</strong>
+        <small>Admin Portal</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav-links">
+      <a href="/admin/dashboard">▦ Dashboard</a>
+      <a href="/admin/rooms">▣ Room &amp; Rates</a>
+      <a href="/admin/reservations" class="active">▤ Reservations</a>
+      <a href="/admin/customers">♙ Users</a>
+      <a href="/admin/reports">▥ Reports</a>
+      <a href="/admin/audit-logs">☷ Audit Log</a>
+    </nav>
+
+    <div class="admin-actions">
+      <a href="#" class="notification">
+        🔔 <span class="notification-badge">3</span>
+      </a>
+
+      <div class="admin-dropdown">
+        <button class="admin-profile-button">
+          <span class="user-icon">A</span>
+          Admin <span class="arrow">⌄</span>
+        </button>
+
+        <div class="dropdown-menu account-menu">
+          <a href="/admin/staff">Manage Staff</a>
+          <a href="/admin/security-settings">Security Settings</a>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <header class="page-header">
+    <h1>Reservation Management</h1>
+    <p>Manage all hotel reservations and booking statuses.</p>
+  </header>
+
+  <main class="main-content">
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <h2>All Reservations</h2>
+          <p>Review, confirm, modify, or cancel reservations.</p>
+        </div>
+      </div>
+
+      <div class="card-grid reservation-summary">
+        <div class="stat-card">
+          <p>Total Reservations</p>
+          <h3>428</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Pending</p>
+          <h3>12</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Confirmed</p>
+          <h3>320</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>Cancelled</p>
+          <h3>16</h3>
+        </div>
+      </div>
+
+      <section class="panel reservation-filters">
+        <input
+          type="text"
+          id="reservationSearch"
+          placeholder="Search booking reference or customer"
+          onkeyup="filterReservations()"
+        >
+
+        <select id="statusFilter" onchange="filterReservations()">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="checked-in">Checked-in</option>
+          <option value="checked-out">Checked-out</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+
+        <input type="date">
+        <input type="date">
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Reservation Records</h2>
+          <button class="btn primary">Export Report</button>
+        </div>
+
+        <div class="table-container">
+          <table id="reservationsTable">
+            <thead>
+              <tr>
+                <th>Booking Reference</th>
+                <th>Customer</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Guests</th>
+                <th>Total Price</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>#BK1001</td>
+                <td>Ali Ahmad</td>
+                <td>Deluxe Room 205</td>
+                <td>24 Dec 2026</td>
+                <td>27 Dec 2026</td>
+                <td>2</td>
+                <td>RM 840.00</td>
+                <td><span class="badge confirmed">Paid</span></td>
+                <td><span class="badge confirmed">Confirmed</span></td>
+                <td>
+                  <button class="table-button">View</button>
+                  <button class="table-button">Edit</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#BK1002</td>
+                <td>Siti Aminah</td>
+                <td>Suite Room 301</td>
+                <td>25 Dec 2026</td>
+                <td>29 Dec 2026</td>
+                <td>3</td>
+                <td>RM 1,800.00</td>
+                <td><span class="badge pending">Pending</span></td>
+                <td><span class="badge pending">Pending</span></td>
+                <td>
+                  <button class="table-button">Confirm</button>
+                  <button class="table-button danger">Cancel</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>#BK1003</td>
+                <td>Daniel Tan</td>
+                <td>Standard Room 101</td>
+                <td>20 Dec 2026</td>
+                <td>22 Dec 2026</td>
+                <td>1</td>
+                <td>RM 360.00</td>
+                <td><span class="badge confirmed">Paid</span></td>
+                <td><span class="badge confirmed">Checked-out</span></td>
+                <td>
+                  <button class="table-button">View</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    function filterReservations() {
+      const search = document
+        .getElementById("reservationSearch")
+        .value
+        .toLowerCase();
+
+      const status = document
+        .getElementById("statusFilter")
+        .value
+        .toLowerCase();
+
+      const rows = document.querySelectorAll(
+        "#reservationsTable tbody tr"
+      );
+
+      rows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const matchesSearch = rowText.includes(search);
+        const matchesStatus =
+          status === "all" || rowText.includes(status);
+
+        row.style.display =
+          matchesSearch && matchesStatus ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>

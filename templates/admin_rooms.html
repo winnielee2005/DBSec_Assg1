@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room and Rates | GrandVista Hotel</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <header class="admin-navbar">
+
+    <div class="admin-brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <strong>GrandVista Hotel</strong>
+        <small>Admin Portal</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav-links">
+      <a href="/admin/dashboard">▦ Dashboard</a>
+      <a href="/admin/rooms" class="active">▣ Room &amp; Rates</a>
+      <a href="/admin/reservations">▤ Reservations</a>
+
+      <div class="admin-dropdown">
+        <button class="dropdown-button">
+          ♙ Users <span class="arrow">⌄</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="/admin/customers">Customers</a>
+          <a href="/admin/staff">Manage Staff</a>
+        </div>
+      </div>
+
+      <a href="/admin/reports">▥ Reports</a>
+      <a href="/admin/audit-logs">☷ Audit Log</a>
+
+      <div class="admin-dropdown">
+        <button class="dropdown-button">
+          ⚙ System <span class="arrow">⌄</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="/admin/security-settings">Security Settings</a>
+          <a href="/admin/system-settings">System Settings</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="admin-actions">
+      <a href="#" class="notification">
+        🔔 <span class="notification-badge">3</span>
+      </a>
+
+      <div class="admin-dropdown">
+        <button class="admin-profile-button">
+          <span class="user-icon">A</span>
+          Admin <span class="arrow">⌄</span>
+        </button>
+
+        <div class="dropdown-menu account-menu">
+          <a href="/admin/staff">Manage Staff</a>
+          <a href="/admin/security-settings">Security Settings</a>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <header class="page-header">
+    <h1>Room and Rates</h1>
+    <p>Manage individual rooms, room types, prices, and availability.</p>
+  </header>
+
+  <main class="main-content">
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <h2>Room Management</h2>
+          <p>View and manage all hotel rooms.</p>
+        </div>
+
+        <button class="btn primary" onclick="openRoomForm()">
+          + Add Room
+        </button>
+      </div>
+
+      <section class="panel room-filters">
+        <input type="text" id="roomSearch"
+               placeholder="Search by room number or type"
+               onkeyup="filterRooms()">
+
+        <select id="statusFilter" onchange="filterRooms()">
+          <option value="all">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Occupied">Occupied</option>
+          <option value="Maintenance">Maintenance</option>
+        </select>
+
+        <select>
+          <option>All Room Types</option>
+          <option>Standard</option>
+          <option>Deluxe</option>
+          <option>Suite</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Individual Rooms</h2>
+          <span>60 rooms registered</span>
+        </div>
+
+        <div class="table-container">
+          <table id="roomsTable">
+            <thead>
+              <tr>
+                <th>Room Number</th>
+                <th>Room Type</th>
+                <th>Floor</th>
+                <th>Price per Night</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>101</td>
+                <td>Standard Room</td>
+                <td>1</td>
+                <td>RM 180.00</td>
+                <td>2 Guests</td>
+                <td><span class="badge confirmed">Available</span></td>
+                <td>
+                  <button class="table-button">Edit</button>
+                  <button class="table-button danger">Deactivate</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>205</td>
+                <td>Deluxe Room</td>
+                <td>2</td>
+                <td>RM 280.00</td>
+                <td>3 Guests</td>
+                <td><span class="badge pending">Occupied</span></td>
+                <td>
+                  <button class="table-button">Edit</button>
+                  <button class="table-button danger">Deactivate</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>301</td>
+                <td>Suite Room</td>
+                <td>3</td>
+                <td>RM 450.00</td>
+                <td>5 Guests</td>
+                <td><span class="badge maintenance">Maintenance</span></td>
+                <td>
+                  <button class="table-button">Edit</button>
+                  <button class="table-button danger">Deactivate</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel room-types-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Room Types and Rates</h2>
+            <p>Manage room categories, facilities, and pricing.</p>
+          </div>
+
+          <button class="btn primary">+ Add Room Type</button>
+        </div>
+
+        <div class="room-type-grid">
+
+          <article class="room-type-card">
+            <h3>Standard Room</h3>
+            <p>Comfortable room for short stays.</p>
+            <strong>RM 180.00 / night</strong>
+            <small>Maximum capacity: 2 guests</small>
+            <button class="table-button">Edit Room Type</button>
+          </article>
+
+          <article class="room-type-card">
+            <h3>Deluxe Room</h3>
+            <p>Larger room with improved facilities.</p>
+            <strong>RM 280.00 / night</strong>
+            <small>Maximum capacity: 3 guests</small>
+            <button class="table-button">Edit Room Type</button>
+          </article>
+
+          <article class="room-type-card">
+            <h3>Suite Room</h3>
+            <p>Premium room with separate living space.</p>
+            <strong>RM 450.00 / night</strong>
+            <small>Maximum capacity: 5 guests</small>
+            <button class="table-button">Edit Room Type</button>
+          </article>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    function filterRooms() {
+      const search = document.getElementById("roomSearch").value.toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const rows = document.querySelectorAll("#roomsTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const matchesSearch = text.includes(search);
+        const matchesStatus = status === "all" || text.includes(status.toLowerCase());
+
+        row.style.display =
+          matchesSearch && matchesStatus ? "" : "none";
+      });
+    }
+
+    function openRoomForm() {
+      alert("Room form will be connected to the database later.");
+    }
+  </script>
+
+</body>
+</html>
