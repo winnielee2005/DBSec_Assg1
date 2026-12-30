@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile | GrandVista Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .profile-layout {
+            display: grid;
+            grid-template-columns: minmax(240px, .8fr) minmax(0, 1.7fr);
+            gap: 22px;
+            align-items: start;
+        }
+        .profile-card, .profile-form-card {
+            padding: 24px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(16,24,40,.04);
+        }
+        .profile-card { text-align: center; }
+        .profile-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 92px;
+            height: 92px;
+            margin: 5px auto 15px;
+            border-radius: 50%;
+            color: white;
+            background: #2563eb;
+            font-size: 34px;
+            font-weight: bold;
+        }
+        .profile-card h2 { color: var(--dark); font-size: 21px; }
+        .profile-card .profile-email { margin-top: 6px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+        .profile-role {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: #92400e;
+            background: #fef3c7;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .profile-meta {
+            margin-top: 22px;
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+            text-align: left;
+        }
+        .profile-meta div { display: flex; justify-content: space-between; gap: 12px; margin: 11px 0; font-size: 13px; }
+        .profile-meta span { color: var(--muted); }
+        .profile-meta strong { color: var(--text); text-align: right; }
+        .profile-form-card h2 { margin-bottom: 5px; color: var(--dark); font-size: 20px; }
+        .section-description { margin-bottom: 20px; color: var(--muted); font-size: 13px; }
+        .profile-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { color: var(--text); font-size: 13px; font-weight: bold; }
+        .form-group input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
+            background: white;
+            font: inherit;
+        }
+        .form-group input:focus { outline: 2px solid #bfdbfe; border-color: #2563eb; }
+        .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
+        .btn.secondary { color: var(--text); background: #eef2f6; }
+        .profile-message { display: none; grid-column: 1 / -1; padding: 11px 13px; border-radius: 7px; color: #166534; background: #dcfce7; font-size: 13px; }
+        .security-panel { margin-top: 22px; }
+        .security-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 0; border-bottom: 1px solid var(--border); }
+        .security-row:last-child { border-bottom: 0; }
+        .security-row strong { display: block; color: var(--dark); font-size: 14px; }
+        .security-row small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+        .security-row a { flex: 0 0 auto; color: #2563eb; font-size: 13px; text-decoration: none; }
+        @media (max-width: 800px) { .profile-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 550px) {
+            .profile-form { grid-template-columns: 1fr; }
+            .form-group.full-width, .form-actions, .profile-message { grid-column: auto; }
+            .profile-card, .profile-form-card { padding: 18px; }
+            .security-row { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-navbar">
+        <div class="admin-brand">
+            <span class="brand-mark">◆</span>
+            <div><strong>GrandVista Hotel</strong><small>Admin Portal</small></div>
+        </div>
+        <nav class="admin-nav-links">
+            <a href="/admin/dashboard">▦ Dashboard</a>
+            <a href="/admin/rooms">▣ Room &amp; Rates</a>
+            <a href="/admin/reservations">▤ Reservations</a>
+            <a href="/admin/users">♙ Users</a>
+            <a href="/admin/reports">▥ Reports</a>
+            <a href="/admin/audit-logs">☷ Audit Log</a>
+        </nav>
+        <div class="admin-actions">
+            <a href="/admin/notifications" class="notification">🔔 <span class="notification-badge">3</span></a>
+            <div class="admin-dropdown">
+                <button class="admin-profile-button">
+                    <span class="user-icon">A</span> Admin <span class="arrow">⌄</span>
+                </button>
+                <div class="dropdown-menu account-menu">
+                    <a href="/admin/profile">My Profile</a>
+                    <a href="/admin/staff">Manage Staff</a>
+                    <a href="/admin/security-settings">Security Settings</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="page-header">
+        <h1>Admin Profile</h1>
+        <p>View and update your administrator account information.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h2>My Account</h2>
+                    <p>Manage your personal details and account security.</p>
+                </div>
+            </div>
+
+            <div class="profile-layout">
+                <aside class="profile-card">
+                    <div class="profile-avatar" id="profileInitial">A</div>
+                    <h2 id="profileDisplayName">Admin User</h2>
+                    <p class="profile-email" id="profileDisplayEmail">admin@grandvista.com</p>
+                    <span class="profile-role">Administrator</span>
+                    <div class="profile-meta">
+                        <div><span>Account ID</span><strong>ADM001</strong></div>
+                        <div><span>Account Status</span><strong style="color:#15803d">Active</strong></div>
+                        <div><span>Access Level</span><strong>Full Admin</strong></div>
+                        <div><span>Member Since</span><strong>January 2026</strong></div>
+                    </div>
+                </aside>
+
+                <div>
+                    <section class="profile-form-card">
+                        <h2>Personal Information</h2>
+                        <p class="section-description">Update the contact information associated with your account.</p>
+                        <form class="profile-form" id="profileForm" onsubmit="saveProfile(event)">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" value="Admin User" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="admin@grandvista.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="03-7654 3210">
+                            </div>
+                            <div class="form-group">
+                                <label for="position">Position</label>
+                                <input type="text" id="position" value="Hotel Administrator" readonly>
+                            </div>
+                            <div class="profile-message" id="profileMessage">Profile details updated in this preview.</div>
+                            <div class="form-actions">
+                                <button type="reset" class="btn secondary" onclick="resetPreview()">Reset</button>
+                                <button type="submit" class="btn primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="profile-form-card security-panel">
+                        <h2>Account Security</h2>
+                        <p class="section-description">Review your password and account security settings.</p>
+                        <div class="security-row">
+                            <div>
+                                <strong>Password</strong>
+                                <small>For your security, your password is not displayed.</small>
+                            </div>
+                            <a href="/admin/security-settings">Change Password</a>
+                        </div>
+                        <div class="security-row">
+                            <div>
+                                <strong>Login Activity</strong>
+                                <small>Review administrative actions and account activity.</small>
+                            </div>
+                            <a href="/admin/audit-logs">View Audit Log</a>
+                        </div>
+                        <div class="security-row">
+                            <div>
+                                <strong>Sign Out</strong>
+                                <small>End your current administrator session.</small>
+                            </div>
+                            <a href="/logout">Logout</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const initialProfile = {
+            name: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value
+        };
+
+        function saveProfile(event) {
+            event.preventDefault();
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            document.getElementById("profileDisplayName").innerText = name;
+            document.getElementById("profileDisplayEmail").innerText = email;
+            document.getElementById("profileInitial").innerText = name.charAt(0).toUpperCase() || "A";
+            document.getElementById("profileMessage").style.display = "block";
+        }
+
+        function resetPreview() {
+            setTimeout(() => {
+                document.getElementById("profileDisplayName").innerText = initialProfile.name;
+                document.getElementById("profileDisplayEmail").innerText = initialProfile.email;
+                document.getElementById("profileInitial").innerText = initialProfile.name.charAt(0).toUpperCase();
+                document.getElementById("profileMessage").style.display = "none";
+            }, 0);
+        }
+    </script>
+</body>
+</html>

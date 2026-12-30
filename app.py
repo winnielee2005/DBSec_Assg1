@@ -130,6 +130,9 @@ def admin_audit_logs():
 def admin_notifications():
     return render_template("admin_notifications.html")
 
+@app.route("/admin/profile")
+def admin_profile():
+    return render_template("admin_profile.html")
 with app.app_context():
     db.create_all()
 
