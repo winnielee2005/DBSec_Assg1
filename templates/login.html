@@ -1,72 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | GrandVista Hotel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GrandVista Hotel</title>
 
-  <link rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
-  <main class="login-page">
+    <main class="login-page">
 
-    <section class="login-card">
-      <div class="brand">
-        <span class="brand-icon">◆</span>
-        <span>GrandVista Hotel</span>
-      </div>
+        <section class="login-card">
 
-      <h1>Welcome Back</h1>
-      <p class="subtitle">Sign in to access your account.</p>
+            <div class="brand">
+                <span class="brand-icon">◆</span>
+                <span>GrandVista Hotel</span>
+            </div>
 
-      {% with messages = get_flashed_messages() %}
-        {% if messages %}
-          <div class="alert">
-            {{ messages[0] }}
-          </div>
-        {% endif %}
-      {% endwith %}
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Sign in to access your account.</p>
 
-      <form method="POST" action="/login">
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="Enter your email"
-          required
-        >
+            <form method="POST" action="{{ url_for('auth.login') }}">
 
-        <div class="password-heading">
-          <label for="password">Password</label>
-          <a href="#">Forgot password?</a>
-        </div>
+                <!-- Username -->
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
 
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Enter your password"
-          required
-        >
+                <!-- Password -->
+                <div class="password-heading">
+                    <label for="password">Password</label>
+                </div>
 
-        <label class="remember">
-          <input type="checkbox" name="remember">
-          <span>Remember me</span>
-        </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
 
-        <button type="submit">Sign In</button>
-      </form>
+                <!-- Role selection -->
+                <label for="role">Login As</label>
+                <select id="role" name="role" required>
+                    <option value="" disabled selected>
+                        Select your account role
+                    </option>
+                    <option value="Customer">Customer</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Admin">Admin</option>
+                </select>
 
-      <p class="register-text">
-        Do not have an account?
-        <a href="/register">Create an account</a>
-      </p>
-    </section>
+                <!-- Remember me -->
+                <label class="remember">
+                    <input type="checkbox" name="remember" value="true">
+                    <span>Remember me</span>
+                </label>
 
-  </main>
+                <button type="submit">Sign In</button>
+
+            </form>
+
+            <p class="register-text">
+                Do not have an account?
+                <a href="{{ url_for('auth.register') }}">
+                    Create an account
+                </a>
+            </p>
+
+        </section>
+
+    </main>
 </body>
 </html>
