@@ -49,6 +49,10 @@ def create_app():
     from .auth import auth
     app.register_blueprint(auth)
 
+    # to register admin blueprint
+    from .admin import admin
+    app.register_blueprint(admin)
+    
     # Import database models
     from .models import User
 
