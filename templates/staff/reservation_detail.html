@@ -1,0 +1,74 @@
+﻿{% extends "staff/base_staff.html" %}
+{% block title %}Booking {{ booking.BookingRef }} — GrandVista{% endblock %}
+{% block page_title %}Reservation Details{% endblock %}
+{% block page_subtitle %}Full information for booking {{ booking.BookingRef }}.{% endblock %}
+{% block content %}
+<div class="panel" style="margin-bottom: 1.5rem;">
+  <div class="panel-header">
+    <h2>{{ booking.BookingRef }} — <span class="badge">{{ booking.Status }}</span></h2>
+    <a href="{{ url_for('staff.reservations') }}">← Back to Reservations</a>
+  </div>
+  <div class="card-grid">
+    <div class="stat-card">
+      <div>
+        <p><strong>Customer Details</strong></p>
+        <p>{{ booking.GuestName }}</p>
+        <p>{{ booking.Email }}</p>
+        <p>{{ booking.Phone }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <p><strong>Room Details</strong></p>
+        <p>Room {{ booking.RoomNumber }} (Floor {{ booking.FloorNo }}) — {{ booking.TypeName }}</p>
+        <p>{{ booking.BedType }} | Max {{ booking.MaxGuests }} guests | RM {{ "%.2f"|format(booking.NightlyRate) }}/night</p>
+        <p>{{ booking.Facilities or "Standard amenities" }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div>
+        <p><strong>Dates & Charges</strong></p>
+        <p>{{ booking.CheckInDate }} → {{ booking.CheckOutDate }} ({{ booking.NumGuests }} guests)</p>
+        <p>Actual In: {{ (booking.ActualCheckIn|string)[:19] if booking.ActualCheckIn else "—" }} | Actual Out: {{ (booking.ActualCheckOut|string)[:19] if booking.ActualCheckOut else "—" }}</p>
+        <p>Total: RM {{ "%.2f"|format(booking.TotalAmount) }} | Payment: <strong>{{ booking.PaymentStatus or "Pending" }}</strong> ({{ booking.PaymentMethod or "N/A" }})</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% set is_locked = booking.Status in ('Checked-Out', 'Cancelled') %}
+<div class="panel">
+  <div class="panel-header">
+    <h2>Modify Reservation Details</h2>
+    {% if is_locked %}
+    <span class="badge">Locked ({{ booking.Status }})</span>
+    {% endif %}
+  </div>
+  <form method="POST" action="{{ url_for('staff.edit_reservation', reservation_id=booking.ReservationID) }}" class="edit-res-form {% if is_locked %}is-locked{% endif %}" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+    <div>
+      <label style="display:block; font-size:0.85rem;">Room</label>
+      <select name="room_id" {% if is_locked %}disabled{% endif %}>
+        {% for rm in rooms %}
+        {% set is_selected = (rm[0] == booking.RoomID) %}
+        <option value="{{ rm[0] }}" {% if is_selected %}selected{% endif %}>
+          Room {{ rm[1] }} — {{ rm[2] }} (RM {{ "%.2f"|format(rm[3] or 0) }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Check-In Date</label>
+      <input type="date" name="check_in_date" value="{{ booking.CheckInDate }}" {% if is_locked %}disabled{% else %}required{% endif %}>
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Check-Out Date</label>
+      <input type="date" name="check_out_date" value="{{ booking.CheckOutDate }}" {% if is_locked %}disabled{% else %}required{% endif %}>
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Guests</label>
+      <input type="number" name="num_guests" min="1" value="{{ booking.NumGuests }}" {% if is_locked %}disabled{% else %}required{% endif %}>
+    </div>
+    <button type="submit" class="btn" {% if is_locked %}disabled style="opacity:0.45; cursor:not-allowed;"{% endif %}>Save Changes</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,8 +1,72 @@
 ﻿{% extends "staff/base_staff.html" %}
 {% block title %}Reservations — GrandVista{% endblock %}
 {% block page_title %}Reservations{% endblock %}
-{% block page_subtitle %}All hotel bookings and payment status.{% endblock %}
+{% block page_subtitle %}Manage all hotel bookings, check date-based room availability, and confirm or cancel reservations.{% endblock %}
 {% block content %}
+<div class="panel" style="margin-bottom: 1.5rem;">
+  <div class="panel-header"><h2>Search & Filter Bookings</h2></div>
+  <form method="GET" action="{{ url_for('staff.reservations') }}" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:flex-end;">
+    <div>
+      <label style="display:block; font-size:0.85rem;">Search (Ref / Customer)</label>
+      <input type="text" name="q" value="{{ search_q or '' }}" placeholder="e.g. GV-2026-0001 or Aisyah">
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Status</label>
+      <select name="status">
+        <option value="">All Statuses</option>
+        {% for s in ['Pending', 'Confirmed', 'Checked-In', 'Checked-Out', 'Cancelled'] %}
+        <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn">Filter</button>
+    <a href="{{ url_for('staff.reservations') }}" class="btn">Reset</a>
+  </form>
+</div>
+
+<div class="panel" style="margin-bottom: 1.5rem;">
+  <div class="panel-header"><h2>Check Room Availability by Dates</h2></div>
+  <form method="GET" action="{{ url_for('staff.reservations') }}" style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:flex-end;">
+    <div>
+      <label style="display:block; font-size:0.85rem;">Check-In Date</label>
+      <input type="date" name="avail_in" value="{{ avail_in or '' }}" required>
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Check-Out Date</label>
+      <input type="date" name="avail_out" value="{{ avail_out or '' }}" required>
+    </div>
+    <button type="submit" class="btn">Check Availability</button>
+  </form>
+  {% if avail_in and avail_out %}
+  <div class="table-container" style="margin-top: 1rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Room</th>
+          <th>Type</th>
+          <th>Rate/Night (RM)</th>
+          <th>Max Guests</th>
+          <th>Facilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rm in available_rooms %}
+        <tr>
+          <td>{{ rm.RoomNumber }}</td>
+          <td>{{ rm.TypeName }}</td>
+          <td>{{ "%.2f"|format(rm.NightlyRate) }}</td>
+          <td>{{ rm.MaxGuests }}</td>
+          <td>{{ rm.Facilities or "Standard amenities" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No rooms available for {{ avail_in }} to {{ avail_out }}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
 <div class="panel">
   <div class="panel-header"><h2>All Reservations</h2></div>
   <div class="table-container">
@@ -11,28 +75,54 @@
         <tr>
           <th>Booking Ref</th>
           <th>Guest</th>
-          <th>Room</th>
+          <th>Room & Type</th>
+          <th>Rate/Night</th>
+          <th>Max / Guests</th>
+          <th>Facilities</th>
           <th>Check-In</th>
           <th>Check-Out</th>
           <th>Total (RM)</th>
           <th>Status</th>
           <th>Payment</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         {% for r in reservations %}
         <tr>
-          <td>{{ r.BookingRef }}</td>
+          <td><a href="{{ url_for('staff.reservation_detail', reservation_id=r.ReservationID) }}">{{ r.BookingRef }}</a></td>
           <td>{{ r.GuestName }}</td>
           <td>{{ r.RoomNumber }} ({{ r.TypeName }})</td>
+          <td>RM {{ "%.2f"|format(r.NightlyRate) }}</td>
+          <td>{{ r.NumGuests }} / {{ r.MaxGuests }}</td>
+          <td>{{ r.Facilities or "-" }}</td>
           <td>{{ r.CheckInDate }}</td>
           <td>{{ r.CheckOutDate }}</td>
           <td>{{ "%.2f"|format(r.TotalAmount) }}</td>
           <td><span class="badge">{{ r.Status }}</span></td>
           <td>{{ r.PaymentStatus or "N/A" }}</td>
+          <td style="white-space:nowrap;">
+            <a href="{{ url_for('staff.reservation_detail', reservation_id=r.ReservationID) }}">Details</a>
+
+            {% if r.Status == 'Pending' %}
+            <form method="POST" action="{{ url_for('staff.confirm_reservation', reservation_id=r.ReservationID) }}" style="display:inline;">
+              <button type="submit">Confirm</button>
+            </form>
+            {% else %}
+            <button type="button" disabled style="opacity:0.45; cursor:not-allowed;" title="Only Pending bookings can be confirmed">Confirm</button>
+            {% endif %}
+
+            {% if r.Status not in ('Checked-Out', 'Cancelled') %}
+            <form method="POST" action="{{ url_for('staff.cancel_reservation', reservation_id=r.ReservationID) }}" style="display:inline;" onsubmit="return confirm('Cancel booking {{ r.BookingRef }}?');">
+              <button type="submit">Cancel</button>
+            </form>
+            {% else %}
+            <button type="button" disabled style="opacity:0.45; cursor:not-allowed;" title="Closed bookings cannot be cancelled">Cancel</button>
+            {% endif %}
+          </td>
         </tr>
         {% else %}
-        <tr><td colspan="8">No reservations found.</td></tr>
+        <tr><td colspan="12">No reservations found.</td></tr>
         {% endfor %}
       </tbody>
     </table>

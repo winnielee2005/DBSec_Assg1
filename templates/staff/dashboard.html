@@ -1,25 +1,53 @@
 ﻿{% extends "staff/base_staff.html" %}
 {% block title %}Staff Dashboard — GrandVista{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
-{% block page_subtitle %}Welcome back, Staff.{% endblock %}
+{% block page_subtitle %}Welcome back, {{ session.get('username', 'Staff') }}.{% endblock %}
 {% block content %}
 <div class="card-grid">
   <div class="stat-card">
     <span class="stat-icon blue">▣</span>
     <div>
-      <p>Pending Check-Ins</p>
-      <h3>{{ pending_checkins }}</h3>
+      <p>Total Reservations</p>
+      <h3>{{ total_reservations }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon orange">◷</span>
+    <div>
+      <p>Pending Reservations</p>
+      <h3>{{ pending_reservations }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon blue">◆</span>
+    <div>
+      <p>Confirmed Reservations</p>
+      <h3>{{ confirmed_reservations }}</h3>
     </div>
   </div>
   <div class="stat-card">
     <span class="stat-icon green">✓</span>
     <div>
-      <p>Active Stays</p>
-      <h3>{{ active_stays }}</h3>
+      <p>Current Check-Ins</p>
+      <h3>{{ current_checkins }}</h3>
     </div>
   </div>
   <div class="stat-card">
-    <span class="stat-icon orange">◷</span>
+    <span class="stat-icon orange">↪</span>
+    <div>
+      <p>Expected Check-Outs</p>
+      <h3>{{ expected_checkouts }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon green">⌂</span>
+    <div>
+      <p>Rooms (Avail / Occ)</p>
+      <h3>{{ available_rooms }} / {{ occupied_rooms }}</h3>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon orange">$</span>
     <div>
       <p>Pending Payments</p>
       <h3>{{ pending_payments }}</h3>

@@ -1,10 +1,19 @@
 ﻿{% extends "staff/base_staff.html" %}
 {% block title %}Guests — GrandVista{% endblock %}
 {% block page_title %}Guests{% endblock %}
-{% block page_subtitle %}Registered customer profiles and booking counts.{% endblock %}
+{% block page_subtitle %}Search customer profiles, view reservation history, and update permitted details.{% endblock %}
 {% block content %}
-<div class="panel">
-  <div class="panel-header"><h2>Customer Directory</h2></div>
+<div class="panel" style="margin-bottom: 1.5rem;">
+  <div class="panel-header">
+    <h2>Customer Directory</h2>
+    <form method="GET" action="{{ url_for('staff.guests') }}" style="display:flex; gap:0.5rem; align-items:center;">
+      <input type="text" name="q" value="{{ q or '' }}" placeholder="Search Name, Email, or Username..." />
+      <button type="submit" class="btn">Search</button>
+      {% if q %}
+      <a href="{{ url_for('staff.guests') }}" class="btn">Clear</a>
+      {% endif %}
+    </form>
+  </div>
   <div class="table-container">
     <table>
       <thead>
@@ -14,6 +23,7 @@
           <th>Email</th>
           <th>Phone</th>
           <th>Total Bookings</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
@@ -24,12 +34,71 @@
           <td>{{ g.Email }}</td>
           <td>{{ g.Phone }}</td>
           <td>{{ g.TotalBookings }}</td>
+          <td style="white-space:nowrap;">
+            <a href="{{ url_for('staff.guests', q=q or None, history=g.CustomerID) }}" class="btn">History / Edit</a>
+          </td>
         </tr>
         {% else %}
-        <tr><td colspan="5">No guests found.</td></tr>
+        <tr><td colspan="6">No guests found.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 </div>
+
+{% if selected_guest %}
+<div class="panel" style="margin-bottom: 1.5rem;">
+  <div class="panel-header">
+    <h2>Update Customer Info — {{ selected_guest.FullName }}</h2>
+    <a href="{{ url_for('staff.guests', q=q or None) }}">Close</a>
+  </div>
+  <form method="POST" action="{{ url_for('staff.edit_guest', customer_id=selected_guest.CustomerID) }}" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+    <div>
+      <label style="display:block; font-size:0.85rem;">Full Name</label>
+      <input type="text" name="full_name" value="{{ selected_guest.FullName }}" required />
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Email</label>
+      <input type="email" name="email" value="{{ selected_guest.Email }}" required />
+    </div>
+    <div>
+      <label style="display:block; font-size:0.85rem;">Phone</label>
+      <input type="text" name="phone" value="{{ selected_guest.Phone or '' }}" />
+    </div>
+    <button type="submit" class="btn primary">Save Changes</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Reservation History — {{ selected_guest.FullName }}</h2>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Booking Ref</th>
+          <th>Room</th>
+          <th>Dates</th>
+          <th>Total (RM)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in history_rows %}
+        <tr>
+          <td><a href="{{ url_for('staff.reservation_detail', reservation_id=h.ReservationID) }}">{{ h.BookingRef }}</a></td>
+          <td>Room {{ h.RoomNumber }} ({{ h.TypeName }})</td>
+          <td>{{ h.CheckInDate }} → {{ h.CheckOutDate }}</td>
+          <td>{{ "%.2f"|format(h.TotalAmount or 0) }}</td>
+          <td><span class="badge">{{ h.Status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No reservation history for this guest.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
 {% endblock %}

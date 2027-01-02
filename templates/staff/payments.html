@@ -1,10 +1,25 @@
 ﻿{% extends "staff/base_staff.html" %}
 {% block title %}Payments — GrandVista{% endblock %}
 {% block page_title %}Payments{% endblock %}
-{% block page_subtitle %}Track and settle guest payments.{% endblock %}
+{% block page_subtitle %}Track payment methods, statuses, and settlement dates.{% endblock %}
 {% block content %}
 <div class="panel">
-  <div class="panel-header"><h2>Payment Ledger</h2></div>
+  <div class="panel-header">
+    <h2>Payment Ledger</h2>
+    <form method="GET" action="{{ url_for('staff.payments') }}" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+      <input type="text" name="q" value="{{ q or '' }}" placeholder="Search Booking Ref or Guest..." />
+      <select name="status">
+        <option value="">All Statuses</option>
+        <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Paid" {% if status_filter == 'Paid' %}selected{% endif %}>Paid</option>
+        <option value="Refunded" {% if status_filter == 'Refunded' %}selected{% endif %}>Refunded</option>
+      </select>
+      <button type="submit" class="btn">Filter</button>
+      {% if q or status_filter %}
+      <a href="{{ url_for('staff.payments') }}" class="btn">Clear</a>
+      {% endif %}
+    </form>
+  </div>
   <div class="table-container">
     <table>
       <thead>
@@ -13,32 +28,36 @@
           <th>Booking Ref</th>
           <th>Guest</th>
           <th>Amount (RM)</th>
-          <th>Method</th>
-          <th>Status</th>
-          <th>Action</th>
+          <th>Paid Date</th>
+          <th>Method &amp; Status</th>
         </tr>
       </thead>
       <tbody>
         {% for p in payments %}
         <tr>
           <td>#{{ p.PaymentID }}</td>
-          <td>{{ p.BookingRef }}</td>
+          <td><a href="{{ url_for('staff.reservation_detail', reservation_id=p.ReservationID) }}">{{ p.BookingRef }}</a></td>
           <td>{{ p.GuestName }}</td>
-          <td>{{ "%.2f"|format(p.Amount) }}</td>
-          <td>{{ p.Method }}</td>
-          <td><span class="badge">{{ p.Status }}</span></td>
+          <td>{{ "%.2f"|format(p.Amount or 0) }}</td>
+          <td>{{ (p.PaidAt|string)[:19] if p.PaidAt else '—' }}</td>
           <td>
-            {% if p.Status == 'Pending' %}
-            <form method="post" action="{{ url_for('staff.mark_payment_paid', payment_id=p.PaymentID) }}">
-              <button type="submit" class="btn primary">Mark Paid</button>
+            <form method="POST" action="{{ url_for('staff.update_payment', payment_id=p.PaymentID) }}" style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+              <select name="method">
+                <option value="Cash" {% if p.Method == 'Cash' %}selected{% endif %}>Cash</option>
+                <option value="Card" {% if p.Method == 'Card' %}selected{% endif %}>Card</option>
+                <option value="Online Transfer" {% if p.Method == 'Online Transfer' %}selected{% endif %}>Online Transfer</option>
+              </select>
+              <select name="status">
+                <option value="Pending" {% if p.Status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Paid" {% if p.Status == 'Paid' %}selected{% endif %}>Paid</option>
+                <option value="Refunded" {% if p.Status == 'Refunded' %}selected{% endif %}>Refunded</option>
+              </select>
+              <button type="submit" class="btn primary">Save</button>
             </form>
-            {% else %}
-            {{ p.PaidAt or "Paid" }}
-            {% endif %}
           </td>
         </tr>
         {% else %}
-        <tr><td colspan="7">No payment records found.</td></tr>
+        <tr><td colspan="6">No payment records found.</td></tr>
         {% endfor %}
       </tbody>
     </table>

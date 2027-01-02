@@ -1,10 +1,19 @@
 ﻿{% extends "staff/base_staff.html" %}
 {% block title %}Check-Out — GrandVista{% endblock %}
 {% block page_title %}Check-Out Queue{% endblock %}
-{% block page_subtitle %}Active stays ready to check out.{% endblock %}
+{% block page_subtitle %}Search active stays, review final charges and payment status, and process check-outs.{% endblock %}
 {% block content %}
 <div class="panel">
-  <div class="panel-header"><h2>Currently Checked-In</h2></div>
+  <div class="panel-header">
+    <h2>Currently Checked-In</h2>
+    <form method="GET" action="{{ url_for('staff.check_out_queue') }}" style="display:flex; gap:0.5rem; align-items:center;">
+      <input type="text" name="q" value="{{ q or '' }}" placeholder="Search Booking Ref or Guest..." />
+      <button type="submit" class="btn">Search</button>
+      {% if q %}
+      <a href="{{ url_for('staff.check_out_queue') }}" class="btn">Clear</a>
+      {% endif %}
+    </form>
+  </div>
   <div class="table-container">
     <table>
       <thead>
@@ -12,25 +21,33 @@
           <th>Booking Ref</th>
           <th>Guest</th>
           <th>Room</th>
-          <th>Check-Out Date</th>
+          <th>Stay Dates</th>
+          <th>Actual In</th>
+          <th>Actual Out</th>
+          <th>Final Charge</th>
+          <th>Payment Status</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
         {% for r in reservations %}
         <tr>
-          <td>{{ r.BookingRef }}</td>
+          <td><a href="{{ url_for('staff.reservation_detail', reservation_id=r.ReservationID) }}">{{ r.BookingRef }}</a></td>
           <td>{{ r.GuestName }}</td>
-          <td>{{ r.RoomNumber }} ({{ r.TypeName }})</td>
-          <td>{{ r.CheckOutDate }}</td>
-          <td>
-            <form method="post" action="{{ url_for('staff.check_out', reservation_id=r.ReservationID) }}">
+          <td>Room {{ r.RoomNumber }} ({{ r.TypeName }})</td>
+          <td>{{ r.CheckInDate }} → {{ r.CheckOutDate }}</td>
+          <td>{{ (r.ActualCheckIn|string)[:19] if r.ActualCheckIn else '—' }}</td>
+          <td>{{ (r.ActualCheckOut|string)[:19] if r.ActualCheckOut else 'Pending' }}</td>
+          <td>RM {{ "%.2f"|format(r.TotalAmount or 0) }}</td>
+          <td><span class="badge">{{ r.PaymentStatus or 'Pending' }}</span></td>
+          <td style="white-space:nowrap;">
+            <form method="post" action="{{ url_for('staff.check_out', reservation_id=r.ReservationID) }}" style="display:inline;" onsubmit="return confirm('Check out {{ r.BookingRef }}?');">
               <button type="submit" class="btn primary">Check Out</button>
             </form>
           </td>
         </tr>
         {% else %}
-        <tr><td colspan="5">No active stays to check out.</td></tr>
+        <tr><td colspan="9">No active stays to check out.</td></tr>
         {% endfor %}
       </tbody>
     </table>
