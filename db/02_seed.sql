@@ -18,7 +18,7 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Username = N'guest1')
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Username = N'staff1')
     INSERT INTO dbo.Users (RoleID, Username, PasswordHash)
-    VALUES (@StaffRole, N'staff1', N'DEV_PLACEHOLDER_HASH_STAFF1');
+    VALUES (@StaffRole, N'staff1', N'scrypt:32768:8:1$KR5kvR20YyA8eb0M$b396cc150e863ade6a2905c00c8853934c638f3b33d39efb7d0a64bacae8d0b4dea590fc9051fe810153148f56c9a77b33ca772fcfb1b7bd14a6c4ba8b8b8f3e');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Username = N'admin1')
     INSERT INTO dbo.Users (RoleID, Username, PasswordHash)

@@ -275,6 +275,10 @@ tbody tr:hover {
   background: var(--warning-background);
 }
 
+.edit-res-form.is-locked {
+  opacity: 0.6;
+}
+
 /* Tablet layout */
 
 @media (max-width: 1100px) {
